@@ -23,7 +23,7 @@ Default solvers: `ovos-solver-plugin-ddg` (DuckDuckGo Instant Answers) and `ovos
 
 ## HTTP bridge (api.py), port 8338
 
-Lets [ha-ovos-integration](https://github.com/andlo/ha-ovos-integration) read/edit the `solvers` list from HA's own UI. Independent of `ovos-skills`'/`ovos-core`'s own API URLs — this add-on runs standalone, with or without the others installed.
+Lets [ha-ovos-integration](https://github.com/emkay-voice/ha-ovos-integration) read/edit the `solvers` list from HA's own UI. Independent of `ovos-skills`'/`ovos-core`'s own API URLs — this add-on runs standalone, with or without the others installed.
 
 `ovos-persona-server` only reads its config once, at startup — `PUT /settings` restarts the process for a change to take effect.
 

@@ -4,7 +4,7 @@
 
 Make it easy for an ordinary HAOS user to discover and use OpenVoiceOS (OVOS) — without them needing to know it's OVOS. HAOS users already know the pattern "go to the Add-on Store, install, fill in a form." Most of the technical foundation (Wyoming bridges, persona server, skill packaging) already exists in the OVOS ecosystem. The job is packaging and integration, not inventing something new.
 
-Two repos: this one (`haos-ovos-addons`, the Supervisor add-ons) and [ha-ovos-integration](https://github.com/andlo/ha-ovos-integration) (the HA integration that configures them). Open items and known gaps are tracked as [GitHub Issues](https://github.com/andlo/haos-ovos-addons/issues), not in this file.
+Two repos: this one (`haos-ovos-addons`, the Supervisor add-ons) and [ha-ovos-integration](https://github.com/emkay-voice/ha-ovos-integration) (the HA integration that configures them). Open items and known gaps are tracked as [GitHub Issues](https://github.com/andlo/haos-ovos-addons/issues), not in this file.
 
 ## Architecture
 

@@ -44,7 +44,7 @@ Install any combination of `ovos-wyoming-tts`, `ovos-wyoming-stt`, `ovos-wyoming
 Install `ovos-core` and `ovos-skills` (add `ovos-skills-extra` and/or `ovos-persona` if you want them too).
 
 1. Install and start `ovos-core` and `ovos-skills`.
-2. Install [ha-ovos-integration](https://github.com/andlo/ha-ovos-integration) via HACS, then add the **OpenVoiceOS** integration in Home Assistant.
+2. Install [ha-ovos-integration](https://github.com/emkay-voice/ha-ovos-integration) **v0.8.0** via HACS (*Redownload* → pick the version), then add the **OpenVoiceOS** integration in Home Assistant. v0.8.0 is the last version that manages these add-ons; from 0.9.0 it is only about OpenVoiceOS devices.
 3. In the integration's settings, enter each add-on's address (e.g. `http://<hostname>:8500` for `ovos-core`).
 4. From the integration, use **Add sub-entry** to install skills and set up voice/persona — these are normal Home Assistant setup screens, no config files.
 5. Select **OpenVoiceOS** as the conversation agent under **Settings → Voice assistants → Assist → [your pipeline]** — this is the step that actually connects your skills to Assist.
@@ -66,7 +66,7 @@ All three are debugging/admin tools, not something to leave running all the time
 - `ovos-persona`, `ovos-busmon`, `ovos-tui`, and `ovos-control-panel` are each independent — install any of them with or without the others.
 - Add-ons that share settings (language, which TTS/STT to use, which skills are installed) all read and write the same files on `/share`, so `ovos-control-panel`'s Settings page, `ovos-tui`'s pipeline view, and `ha-ovos-integration`'s own entities all agree with each other automatically.
 
-Day-to-day, most people manage this through [ha-ovos-integration](https://github.com/andlo/ha-ovos-integration) — a Home Assistant integration that turns skill installs, voice setup, and persona configuration into ordinary HA setup screens. This repo is the add-ons it talks to; `ovos-busmon`/`ovos-tui`/`ovos-control-panel` are there for when you need to look under the hood.
+Day-to-day, most people manage this through [ha-ovos-integration](https://github.com/emkay-voice/ha-ovos-integration) v0.8.0 — a Home Assistant integration that turns skill installs, voice setup, and persona configuration into ordinary HA setup screens. This repo is the add-ons it talks to; `ovos-busmon`/`ovos-tui`/`ovos-control-panel` are there for when you need to look under the hood.
 
 ## License
 
