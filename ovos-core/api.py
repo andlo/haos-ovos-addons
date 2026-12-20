@@ -18,6 +18,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from ovos_bus_client import MessageBusClient, Message
+from ovos_bus_names import on_both
 
 LOG = logging.getLogger("ovos-core-api")
 
@@ -308,8 +309,8 @@ def _ask_sync(utterance: str, lang: str) -> dict | None:
     recognizer_loop:utterance (same message ovos-say-to itself emits --
     see ovos_bus_client.scripts.ovos_say_to), wait for "speak" back.
 
-    Listens for the classic "speak" message, not "ovos.utterance.speak"
-    -- confirmed by reading ovos_workshop/skills/ovos.py's own speak()
+    Listens for the classic "speak" message, and for "ovos.utterance.speak"
+    too (ovos-bus-names), once -- confirmed by reading ovos_workshop/skills/ovos.py's own speak()
     directly, inside the actual running container: this stable-channel
     ovos-workshop (3.4.0) emits `message.forward("speak", data)`. The
     newer "ovos.utterance.speak"/SpecMessage.SPEAK convention this
@@ -350,8 +351,10 @@ def _ask_sync(utterance: str, lang: str) -> dict | None:
     def on_listen(message):
         listening.set()
 
-    bus.on("speak", on_speak)
-    bus.on("mycroft.mic.listen", on_listen)
+    # under the classic names and the ovos.* ones (ovos.utterance.speak,
+    # ovos.mic.listen) that a newer ovos-workshop sends: either, once
+    off_speak = on_both(bus, "speak", on_speak)
+    off_listen = on_both(bus, "mycroft.mic.listen", on_listen)
     bus.emit(Message("recognizer_loop:utterance",
                       {"utterances": [utterance], "lang": lang}))
     ok = done.wait(timeout=ASK_TIMEOUT)
@@ -360,8 +363,8 @@ def _ask_sync(utterance: str, lang: str) -> dict | None:
         # docstring above for why this is safe to keep brief.
         listening.wait(timeout=1.5)
         result["expect_response"] = listening.is_set()
-    bus.remove("speak", on_speak)
-    bus.remove("mycroft.mic.listen", on_listen)
+    off_speak()
+    off_listen()
 
     return result if ok else None
 

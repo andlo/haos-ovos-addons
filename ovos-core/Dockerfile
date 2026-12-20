@@ -81,7 +81,7 @@ RUN apk add --no-cache python3 py3-pip jq git curl \
  && pip install --no-cache-dir --break-system-packages \
       "setuptools<=80.9.0" \
       bitstruct "ovos-core[lgpl,plugins]" ovos-skill-boot-finished ovos-messagebus \
-      fastapi uvicorn ovos-bus-client \
+      fastapi uvicorn ovos-bus-client ovos-bus-names \
       -c /etc/ovos-constraints-stable.txt \
  && pip uninstall -y --break-system-packages ovos-padatious
 
